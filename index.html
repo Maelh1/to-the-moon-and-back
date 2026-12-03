@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=Instrument+Sans:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="styles.css?v=4">
+<link rel="stylesheet" href="styles.css?v=5">
 </head>
 <body>
 <main class="page">
@@ -81,9 +81,71 @@
 
       <div class="trajectoire">
         <div class="piste" aria-hidden="true">
-          <span class="terre"></span>
+          <span class="terre">
+            <svg viewBox="0 0 100 100">
+            <clipPath id="disque-terre"><circle cx="50" cy="50" r="49.4"/></clipPath>
+            <g clip-path="url(#disque-terre)">
+            <rect width="100" height="100" fill="#4a6583"/>
+            <g fill="#8fa57c">
+            <!-- Amérique du Nord, Groenland, Amérique du Sud -->
+            <path d="M-2 30C2 22 10 16 18 14C24 13 27 17 25 21C23 25 25 28 22 31C19 34 16 35 14 39C12 43 9 44 6 43C3 42 0 38-2 30Z"/>
+            <path d="M30 6C34 3 41 4 43 8C42 12 38 15 35 15C32 13 29 10 30 6Z"/>
+            <path d="M12 52C16 49 23 50 27 54C31 57 33 61 31 66C29 71 26 75 24 80C22 85 21 89 19 91C16 88 15 83 14 78C13 72 9 66 9 60C9 56 10 54 12 52Z"/>
+            <!-- Europe et Asie, îles Britanniques -->
+            <path d="M44 33C43 30 45 27 48 27C50 24 49 21 52 19C55 18 56 21 58 20C59 16 62 11 67 9C72 8 74 12 72 16C76 14 82 13 88 16C94 19 100 26 102 34L102 48C97 46 93 47 90 44C87 41 84 42 82 45C80 43 78 39 75 37C71 35 69 33 65 33C61 34 59 31 56 31C52 30 48 35 44 33Z"/>
+            <ellipse cx="44.5" cy="20" rx="1.9" ry="3.2"/>
+            <!-- Afrique, Madagascar -->
+            <path d="M45 42C49 39 56 38 61 39C65 39 68 40 70 42C72 47 75 51 80 53C79 57 75 60 73 64C71 70 69 77 65 82C63 85 60 85 59 81C58 76 58 70 56 65C54 62 49 63 45 62C41 61 38 57 38 52C38 48 41 44 45 42Z"/>
+            <ellipse cx="78" cy="73" rx="2" ry="5" transform="rotate(14 78 73)"/>
+            </g>
+            <!-- Nuages -->
+            <g fill="none" stroke="#fffaf0" stroke-width="3" stroke-linecap="round" opacity="0.9">
+            <path d="M19 40h13M25 44.5h15M36 73h13M42 77.5h8M72 27h13M78 31.5h7"/>
+            </g>
+            <!-- Ombre portée, en aplat -->
+            <path fill="#1a2131" opacity="0.16" fill-rule="evenodd" d="M0 0h100v100H0zM-8 42a50 50 0 1 0 100 0a50 50 0 1 0-100 0z"/>
+            </g>
+            </svg>
+          </span>
           <span class="pointilles"></span>
-          <span class="lune"></span>
+          <span class="lune">
+            <svg viewBox="0 0 100 100">
+            <clipPath id="disque-lune"><circle cx="50" cy="50" r="49.4"/></clipPath>
+            <g clip-path="url(#disque-lune)">
+            <rect width="100" height="100" fill="#d9c28e"/>
+            <!-- Mers -->
+            <g fill="#c8b07b">
+            <path d="M22 26C30 18 44 18 50 26C55 33 50 42 42 46C34 50 24 48 19 41C16 36 17 30 22 26Z"/>
+            <path d="M56 40C63 35 74 37 78 45C81 52 76 60 68 62C60 63 54 58 53 51C52 47 53 43 56 40Z"/>
+            <path d="M30 60C36 56 45 58 47 65C49 72 43 79 36 79C29 79 24 73 25 67C26 64 27 62 30 60Z"/>
+            <ellipse cx="66" cy="20" rx="9" ry="6"/>
+            </g>
+            <!-- Cratères : un liseré clair, puis le creux -->
+            <g fill="#eedfb6">
+            <circle cx="71" cy="77" r="6"/>
+            <circle cx="84.8" cy="62.8" r="3"/>
+            <circle cx="14.8" cy="56.8" r="3.5"/>
+            <circle cx="52.8" cy="86.8" r="3"/>
+            <circle cx="40.7" cy="10.7" r="2.5"/>
+            <circle cx="86.7" cy="34.7" r="2.5"/>
+            <circle cx="34.8" cy="34.8" r="3"/>
+            <circle cx="66.7" cy="50.7" r="2.5"/>
+            </g>
+            <g fill="#b89d66">
+            <circle cx="70" cy="76" r="6"/>
+            <circle cx="84" cy="62" r="3"/>
+            <circle cx="14" cy="56" r="3.5"/>
+            <circle cx="52" cy="86" r="3"/>
+            <circle cx="40" cy="10" r="2.5"/>
+            <circle cx="86" cy="34" r="2.5"/>
+            <circle cx="34" cy="34" r="3"/>
+            <circle cx="66" cy="50" r="2.5"/>
+            </g>
+            <!-- Ombre portée, en aplat -->
+            <path fill="#1a2131" opacity="0.1" fill-rule="evenodd" d="M0 0h100v100H0zM-8 42a50 50 0 1 0 100 0a50 50 0 1 0-100 0z"/>
+            </g>
+            </svg>
+          </span>
           <span class="rail"><span class="nous" id="nous"></span></span>
         </div>
         <div class="reperes etiquette" aria-hidden="true">
@@ -146,6 +208,6 @@
   </footer>
 
 </main>
-<script src="main.js?v=4"></script>
+<script src="main.js?v=5"></script>
 </body>
 </html>
