@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Izel &amp; Mouloud · depuis le 25 mai 2021</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=Instrument+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main class="page">
+
+  <span class="etoile etoile-1" aria-hidden="true"></span>
+  <span class="etoile etoile-2" aria-hidden="true"></span>
+  <span class="etoile etoile-3" aria-hidden="true"></span>
+  <span class="etoile etoile-4" aria-hidden="true"></span>
+  <span class="etoile etoile-5" aria-hidden="true"></span>
+  <span class="etoile etoile-6" aria-hidden="true"></span>
+  <span class="etoile etoile-7" aria-hidden="true"></span>
+  <span class="etoile etoile-8" aria-hidden="true"></span>
+
+  <header class="ouverture">
+    <div class="ouverture-texte">
+      <p class="etiquette">Journal de bord · depuis le 25 mai 2021 à 16 h</p>
+      <h1 class="display">Izel &amp; Mouloud</h1>
+      <p class="sous-titre doux">Chaque seconde avec toi, comptée. Puis convertie en choses complètement absurdes.</p>
+    </div>
+
+    <section class="carte carte-compteur" aria-label="Le temps passé ensemble">
+      <div class="compteur">
+        <div class="cellule">
+          <span class="chiffre" id="c-ans">0</span>
+          <span class="etiquette" id="l-ans">ANS</span>
+        </div>
+        <div class="cellule">
+          <span class="chiffre" id="c-mois">0</span>
+          <span class="etiquette">MOIS</span>
+        </div>
+        <div class="cellule">
+          <span class="chiffre" id="c-jours">0</span>
+          <span class="etiquette" id="l-jours">JOURS</span>
+        </div>
+        <div class="cellule">
+          <span class="chiffre" id="c-heures">00</span>
+          <span class="etiquette" id="l-heures">HEURES</span>
+        </div>
+        <div class="cellule">
+          <span class="chiffre" id="c-minutes">00</span>
+          <span class="etiquette" id="l-minutes">MINUTES</span>
+        </div>
+        <div class="cellule">
+          <span class="chiffre or" id="c-secondes">00</span>
+          <span class="etiquette" id="l-secondes">SECONDES</span>
+        </div>
+      </div>
+      <p class="legende filet">Soit <span id="t-jours">0</span> jours, <span id="t-heures">0</span> heures, ou <span id="t-secondes">0</span> secondes depuis le 25 mai 2021 à 16 h.</p>
+    </section>
+  </header>
+
+  <section class="section">
+    <div class="section-tete">
+      <h2 class="titre" lang="en">To the moon &amp; back</h2>
+      <p class="sous-titre doux" id="mode-intro">En fusée, comme Apollo 11, sans jamais rester plus d’une seconde au sol.</p>
+    </div>
+
+    <div class="carte carte-lune">
+      <div class="modes" role="group" aria-label="Moyen de transport">
+        <button type="button" class="mode" data-mode="fusee" aria-pressed="true"><span class="pc-seul">En </span>fusée</button>
+        <button type="button" class="mode" data-mode="pulsar" aria-pressed="false"><span class="pc-seul">En </span>Nissan Pulsar blanche</button>
+      </div>
+
+      <div class="duo">
+        <div class="stat">
+          <span class="chiffre or" id="trajet-duree">8 j 3 h</span>
+          <span class="etiquette">DURÉE D’UN ALLER-RETOUR</span>
+        </div>
+        <div class="stat">
+          <span class="chiffre" id="trajet-nombre">0,00</span>
+          <span class="etiquette">ALLERS-RETOURS DEPUIS LE DÉBUT</span>
+        </div>
+      </div>
+
+      <div class="trajectoire">
+        <div class="piste" aria-hidden="true">
+          <span class="terre"></span>
+          <span class="pointilles"></span>
+          <span class="lune"></span>
+          <span class="rail"><span class="nous" id="nous"></span></span>
+        </div>
+        <div class="reperes etiquette" aria-hidden="true">
+          <span>TERRE</span>
+          <span class="braise">NOUS</span>
+          <span>LUNE</span>
+        </div>
+      </div>
+
+      <p class="corps statut" id="trajet-statut">Le 1er aller-retour est en cours : on est en route vers la Lune, à 0&nbsp;% du trajet.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-tete">
+      <h2 class="titre">En épisodes de Desperate Housewives</h2>
+      <p class="sous-titre doux">Si on avait lancé Wisteria Lane en boucle le premier soir, sans jamais appuyer sur pause.</p>
+    </div>
+
+    <div class="carte carte-dh">
+      <div class="duo duo-dh">
+        <div class="stat stat-dh">
+          <span class="chiffre or" id="dh-integrales">0,0</span>
+          <span class="etiquette">INTÉGRALES DE LA SÉRIE</span>
+        </div>
+        <div class="stat stat-dh">
+          <span class="chiffre" id="dh-episodes">0</span>
+          <span class="etiquette">ÉPISODES ENCHAÎNÉS</span>
+        </div>
+      </div>
+      <div class="filet filet-dh">
+        <p class="sous-titre" id="dh-maintenant">À cet instant précis, on serait devant la saison 1, épisode 1, minute 1, de notre 1re intégrale.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2 class="titre centre">Autrement dit</h2>
+    <div class="equivalences">
+      <article class="carte carte-equivalence">
+        <span class="etiquette">PLEINES LUNES</span>
+        <span class="chiffre-carte" id="eq-lunes">0</span>
+        <p class="corps">pleines lunes passées au-dessus de nous.</p>
+      </article>
+      <article class="carte carte-equivalence">
+        <span class="etiquette">ÉVREUX–BOURGUÉBUS</span>
+        <span class="chiffre-carte" id="eq-trajets">0</span>
+        <p class="corps">trajets Évreux–Bourguébus, sans jamais lever le pied.</p>
+      </article>
+      <article class="carte carte-equivalence">
+        <span class="etiquette">BATTEMENTS DE CŒUR</span>
+        <span class="chiffre-carte" id="eq-battements">0</span>
+        <p class="corps">battements de nos deux cœurs, en même temps.</p>
+      </article>
+    </div>
+  </section>
+
+  <footer class="pied">
+    <span class="coeur" aria-hidden="true">♥</span>
+    <p class="titre signature">Et je signe tout de suite pour encore autant d’allers-retours avec toi.</p>
+    <p class="legende">Compteur mis à jour chaque seconde depuis le 25 mai 2021 à 16 h.</p>
+  </footer>
+
+</main>
+<script src="main.js"></script>
+</body>
+</html>

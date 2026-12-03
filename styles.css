@@ -1,0 +1,613 @@
+/* Design system « Jusqu'à la Lune » — thème Aube */
+
+:root {
+  --fond: #f6f0e4;
+  --fond-carte: #fffaf0;
+  --trait: #ddd1bc;
+  --texte: #1a2131;
+  --texte-doux: #5a6274;
+  --lune: #d9c28e;
+  --braise: #b9402d;
+  --or: #8a5f12;
+  --focus: #1a2131;
+  --lueur: 0 12px 32px -12px rgba(26, 33, 49, 0.28);
+
+  --serif: "Fraunces", "Iowan Old Style", Georgia, serif;
+  --mono: "DM Mono", "SFMono-Regular", Menlo, monospace;
+  --sans: "Instrument Sans", "Helvetica Neue", Arial, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--fond);
+  color: var(--texte);
+  font-family: var(--sans);
+  font-size: 17px;
+  line-height: 26px;
+}
+
+h1,
+h2,
+p {
+  margin: 0;
+}
+
+/* ---------- Typographie ---------- */
+
+.display {
+  font-family: var(--serif);
+  font-size: clamp(56px, 9vw, 96px);
+  line-height: 0.92;
+  font-weight: 300;
+  letter-spacing: -0.02em;
+}
+
+.titre {
+  font-family: var(--serif);
+  font-size: 40px;
+  line-height: 44px;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+
+.sous-titre {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 24px;
+  line-height: 32px;
+  font-weight: 400;
+}
+
+.chiffre {
+  font-family: var(--mono);
+  font-size: clamp(40px, 6vw, 64px);
+  line-height: 1;
+  font-weight: 400;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+
+.chiffre-carte {
+  font-family: var(--mono);
+  font-size: 40px;
+  line-height: 40px;
+  font-weight: 400;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+
+.etiquette {
+  font-family: var(--mono);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--texte-doux);
+}
+
+.corps {
+  font-size: 17px;
+  line-height: 26px;
+  font-weight: 400;
+}
+
+.legende {
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 400;
+  color: var(--texte-doux);
+}
+
+.doux {
+  color: var(--texte-doux);
+}
+
+.or {
+  color: var(--or);
+}
+
+.braise {
+  color: var(--braise);
+}
+
+.centre {
+  text-align: center;
+}
+
+/* ---------- Page ---------- */
+
+.page {
+  position: relative;
+  overflow: hidden;
+  min-height: 100vh;
+  padding: 96px 24px 112px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 80px;
+}
+
+.etoile {
+  position: absolute;
+  border-radius: 999px;
+  background: var(--or);
+}
+
+.etoile-1 { left: 6%;   top: 72px;  width: 3px; height: 3px; }
+.etoile-2 { left: 12%;  top: 240px; width: 2px; height: 2px; }
+.etoile-3 { left: 4%;   top: 420px; width: 2px; height: 2px; }
+.etoile-4 { left: 15%;  top: 560px; width: 3px; height: 3px; }
+.etoile-5 { right: 7%;  top: 120px; width: 2px; height: 2px; }
+.etoile-6 { right: 13%; top: 300px; width: 3px; height: 3px; }
+.etoile-7 { right: 4%;  top: 470px; width: 2px; height: 2px; }
+.etoile-8 { right: 10%; top: 610px; width: 3px; height: 3px; }
+
+.carte {
+  background: var(--fond-carte);
+  border: 1px solid var(--trait);
+  border-radius: 14px;
+  padding: 24px;
+}
+
+.filet {
+  border-top: 1px solid var(--trait);
+}
+
+/* ---------- 1. Ouverture ---------- */
+
+.ouverture {
+  position: relative;
+  width: 100%;
+  max-width: 960px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 40px;
+  text-align: center;
+}
+
+.ouverture-texte {
+  max-width: 720px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+}
+
+.carte-compteur {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.compteur {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(128px, 1fr));
+  gap: 16px;
+}
+
+.cellule {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 16px 0;
+}
+
+.carte-compteur .legende {
+  padding-top: 16px;
+}
+
+/* ---------- Sections ---------- */
+
+.section {
+  position: relative;
+  width: 100%;
+  max-width: 960px;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+.section-tete {
+  max-width: 720px;
+  align-self: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  text-align: center;
+}
+
+.duo {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 16px;
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  text-align: center;
+}
+
+/* ---------- 2. To the moon & back ---------- */
+
+.carte-lune {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.modes {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+.mode {
+  min-height: 44px;
+  padding: 0 20px;
+  border-radius: 999px;
+  border: 1px solid var(--texte-doux);
+  background: transparent;
+  color: var(--texte);
+  font-family: var(--mono);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.mode[aria-pressed="true"] {
+  background: var(--texte);
+  color: var(--fond);
+  border-color: var(--texte);
+}
+
+.mode:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 3px;
+}
+
+.trajectoire {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.piste {
+  position: relative;
+  height: 112px;
+}
+
+.piste > span {
+  position: absolute;
+}
+
+.terre {
+  left: 0;
+  top: 42px;
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  background: var(--texte-doux);
+}
+
+.pointilles {
+  left: 44px;
+  right: 92px;
+  top: 55px;
+  border-top: 2px dotted var(--or);
+}
+
+.lune {
+  right: 0;
+  top: 20px;
+  width: 72px;
+  height: 72px;
+  border-radius: 999px;
+  background: var(--lune);
+  box-shadow: var(--lueur);
+}
+
+/* Le rail va du centre de la Terre au centre de la Lune */
+.rail {
+  left: 14px;
+  right: 36px;
+  top: 56px;
+  height: 0;
+}
+
+.nous {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 16px;
+  height: 16px;
+  border-radius: 999px;
+  background: var(--braise);
+  transform: translate(-50%, -50%);
+  transition: left 600ms ease;
+}
+
+.reperes {
+  display: flex;
+  justify-content: space-between;
+}
+
+.reperes .braise {
+  color: var(--braise);
+}
+
+.statut {
+  max-width: 720px;
+  align-self: center;
+  text-align: center;
+}
+
+/* ---------- 3. Desperate Housewives ---------- */
+
+.carte-dh {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.stat-dh {
+  padding: 16px 0;
+}
+
+.filet-dh {
+  padding-top: 24px;
+  display: flex;
+  justify-content: center;
+  text-align: center;
+  color: var(--texte);
+}
+
+.filet-dh p {
+  max-width: 720px;
+}
+
+/* ---------- 4. Autrement dit ---------- */
+
+.equivalences {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 16px;
+}
+
+.carte-equivalence {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* ---------- 5. Pied de page ---------- */
+
+.pied {
+  position: relative;
+  width: 100%;
+  max-width: 720px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  text-align: center;
+}
+
+.coeur {
+  font-size: 32px;
+  line-height: 32px;
+  color: var(--braise);
+}
+
+/* ---------- Largeurs intermédiaires : 2 lignes de 3 plutôt qu'une cellule orpheline ---------- */
+
+@media (max-width: 945px) {
+  .compteur {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* Sous 1008px, trois colonnes deviennent trop étroites pour les grands nombres */
+
+@media (max-width: 1007.98px) {
+  .equivalences {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 359.98px) {
+  .chiffre-carte {
+    font-size: 32px;
+  }
+}
+
+/* ---------- Téléphone ---------- */
+
+@media (max-width: 639.98px) {
+  .page {
+    padding: 56px 20px 72px;
+    align-items: stretch;
+    gap: 48px;
+  }
+
+  .etoile-3,
+  .etoile-4,
+  .etoile-7,
+  .etoile-8 {
+    display: none;
+  }
+
+  .etoile-1 { left: 14px;  top: 32px; }
+  .etoile-2 { left: 8px;   top: 196px; }
+  .etoile-5 { right: 12px; top: 64px; }
+  .etoile-6 { right: 8px;  top: 232px; }
+
+  .display {
+    font-size: 56px;
+  }
+
+  .chiffre {
+    font-size: 40px;
+  }
+
+  .carte {
+    padding: 20px;
+  }
+
+  .ouverture {
+    gap: 32px;
+  }
+
+  .ouverture-texte {
+    gap: 20px;
+  }
+
+  .carte-compteur {
+    padding: 20px 16px;
+    gap: 16px;
+  }
+
+  .compteur {
+    gap: 8px;
+  }
+
+  .cellule {
+    padding: 12px 0;
+  }
+
+  .section {
+    gap: 32px;
+  }
+
+  .section-tete {
+    gap: 12px;
+  }
+
+  .carte-lune {
+    gap: 28px;
+  }
+
+  .pc-seul {
+    display: none;
+  }
+
+  .modes {
+    justify-content: flex-start;
+  }
+
+  .mode {
+    flex: 1 1 auto;
+    padding: 0 12px;
+  }
+
+  .duo {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .duo-dh {
+    gap: 16px;
+  }
+
+  .piste {
+    height: 88px;
+  }
+
+  .terre {
+    top: 34px;
+    width: 20px;
+    height: 20px;
+  }
+
+  .pointilles {
+    left: 30px;
+    right: 68px;
+    top: 43px;
+  }
+
+  .lune {
+    top: 16px;
+    width: 56px;
+    height: 56px;
+  }
+
+  .rail {
+    left: 10px;
+    right: 28px;
+    top: 44px;
+  }
+
+  .nous {
+    width: 14px;
+    height: 14px;
+  }
+
+  .carte-dh {
+    gap: 20px;
+  }
+
+  .stat-dh {
+    padding: 12px 0;
+  }
+
+  .filet-dh {
+    padding-top: 20px;
+  }
+
+  .equivalences {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .carte-equivalence {
+    gap: 12px;
+  }
+
+  .pied {
+    gap: 20px;
+  }
+
+  .coeur {
+    font-size: 28px;
+    line-height: 28px;
+  }
+
+  .signature {
+    font-size: 32px;
+    line-height: 38px;
+  }
+}
+
+/* ---------- Mouvement réduit ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}
