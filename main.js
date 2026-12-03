@@ -57,8 +57,9 @@
   function el(id) {
     return document.getElementById(id);
   }
+  // Un élément absent de la page ne doit jamais bloquer le reste du rendu.
   function ecrire(noeud, texte) {
-    if (noeud.textContent !== texte) noeud.textContent = texte;
+    if (noeud && noeud.textContent !== texte) noeud.textContent = texte;
   }
 
   var dom = {
@@ -155,7 +156,7 @@
 
     ecrire(dom.trajetDuree, m.duree);
     ecrire(dom.trajetNombre, tronque(allersRetours, 2));
-    dom.nous.style.left = (position * 100).toFixed(2) + '%';
+    if (dom.nous) dom.nous.style.left = (position * 100).toFixed(2) + '%';
     ecrire(
       dom.trajetStatut,
       'Le ' + ordinalMasculin(n + 1) + ' aller-retour est en cours : ' +
