@@ -8,13 +8,11 @@
   var MODES = {
     fusee: {
       heures: 195.3, // durée de la mission Apollo 11
-      duree: '8 j 3 h',
-      intro: 'En fusée, comme Apollo 11, sans jamais rester plus d’une seconde au sol.'
+      duree: '8 j 3 h'
     },
     pulsar: {
       heures: ALLER_RETOUR_KM / 130, // 130 km/h, sans pause
-      duree: '246 j 10 h',
-      intro: 'Dans la Nissan Pulsar blanche, sans jamais s’arrêter, même pas pour faire le plein.'
+      duree: '246 j 10 h'
     }
   };
 
@@ -78,7 +76,6 @@
     tJours: el('t-jours'),
     tHeures: el('t-heures'),
     tSecondes: el('t-secondes'),
-    modeIntro: el('mode-intro'),
     trajetDuree: el('trajet-duree'),
     trajetNombre: el('trajet-nombre'),
     trajetStatut: el('trajet-statut'),
@@ -156,7 +153,6 @@
     var aller = frac < 0.5;
     var position = aller ? frac * 2 : 2 - frac * 2;
 
-    ecrire(dom.modeIntro, m.intro);
     ecrire(dom.trajetDuree, m.duree);
     ecrire(dom.trajetNombre, tronque(allersRetours, 2));
     dom.nous.style.left = (position * 100).toFixed(2) + '%';
